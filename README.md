@@ -95,3 +95,67 @@ false буцааж, төлөв болон талбаруудыг өөрчлөх�
 - I2: `(state == SOLD_OUT) == (gumballs == 0)`
 - I3: `hasCoin == (state == READY)`
 
+## Хэсэг B — Шилжилтийн 100% хамралттай тест
+
+### B.1. Шилжилтийн хүснэгт
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| T01 | Initial | constructor(n) | n > 0 | IDLE | `initialToIdle` |
+| T02 | Initial | constructor(n) | n == 0 | SOLD_OUT | `initialToSoldOut` |
+| T03 | IDLE | insertCoin | — | READY | `idleInsertCoinToReady` |
+| T04 | IDLE | ejectCoin | — | IDLE | `idleEjectCoinStaysIdle` |
+| T05 | IDLE | turnCrank | — | IDLE | `idleTurnCrankStaysIdle` |
+| T06 | IDLE | refill(n) | n > 0 | IDLE | `idleRefillStaysIdle` |
+| T07 | READY | insertCoin | — | READY | `readyInsertCoinStaysReady` |
+| T08 | READY | ejectCoin | — | IDLE | `readyEjectCoinToIdle` |
+| T09 | READY | turnCrank | gumballs > 1 | IDLE | `readyTurnCrankMultipleToIdle` |
+| T10 | READY | turnCrank | gumballs == 1 | SOLD_OUT | `readyTurnCrankLastToSoldOut` |
+| T11 | READY | refill(n) | n > 0 | READY | `readyRefillStaysReady` |
+| T12 | SOLD_OUT | insertCoin | — | SOLD_OUT | `soldOutInsertCoinStaysSoldOut` |
+| T13 | SOLD_OUT | ejectCoin | — | SOLD_OUT | `soldOutEjectCoinStaysSoldOut` |
+| T14 | SOLD_OUT | turnCrank | — | SOLD_OUT | `soldOutTurnCrankStaysSoldOut` |
+| T15 | SOLD_OUT | refill(n) | n > 0 | IDLE | `soldOutRefillToIdle` |
+| T16 | Дурын төлөв | refill(n) | n <= 0 | Хэвээр | `nonPositiveRefillLeavesAllStatesUnchanged` |
+
+### B.2. Тестийн зохиомж
+
+Үндсэн 13 шилжилт бүрд тусдаа JUnit тест бичсэн.
+Эхлэлийн хоёр шилжилтийг мөн тусдаа тестээр шалгасан.
+Эдгээр 15 тест нь FSM загварын бүх сумыг хамарна.
+
+Нэмэлт T16 тест нь refill(0) болон refill(-1)
+үйлдлийг гурван төлөв тус бүрд шалгаж,
+буцаах утга болон талбарууд өөрчлөгдөхгүй
+байгааг баталгаажуулна.
+
+### B.3. Тестийн бодит үр дүн
+
+Нотолгоо: [results/mvn-test-B.txt](results/mvn-test-B.txt)
+
+| Үзүүлэлт | Үр дүн |
+|---|---:|
+| Үндсэн шилжилтийн хамралт | 13/13 (100%) |
+| Эхлэлийн шилжилт | 2/2 |
+| Нэмэлт тест | 1 |
+| Tests run | 16 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Maven exit code | 0 |
+
+BUILD SUCCESS
+
+### B.4. Юуг баталсан, юуг баталж чадаагүй вэ?
+
+Бүх 16 тест амжилттай болсон нь сонгосон оролтуудад
+FSM-ийн бүх үндсэн шилжилт, эхлэлийн төлөв,
+буцаах утга болон бохины тоо хүлээгдсэн үр дүнтэй
+таарч байгааг баталсан.
+
+Гэвч шилжилтийн 100 хувийн хамралт нь бүх боломжит
+үйлдлийн дараалал болон дотоод төлөвийн инвариантууд
+үргэлж биелэхийг батлахгүй.
+
+Иймээс дараагийн хэсэгт bounded model checker
+ашиглан инвариантуудыг системтэйгээр шалгана.
