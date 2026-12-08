@@ -194,4 +194,25 @@ class GumballMachineTest {
             }
         }
     }
+
+    // D1: Regression for the shortest counterexample
+    @Test
+    void regressionLastGumballClearsCoin() {
+        GumballMachine m = new GumballMachine(1);
+
+        assertMachine(m, IDLE, 1, 0);
+        assertFalse(m.hasCoin());
+
+        assertTrue(m.insertCoin());
+        assertMachine(m, READY, 1, 0);
+        assertTrue(m.hasCoin());
+
+        assertTrue(m.turnCrank());
+        assertMachine(m, SOLD_OUT, 0, 1);
+
+        assertFalse(
+                m.hasCoin(),
+                "I3: SOLD_OUT must not retain a coin"
+        );
+    }
 }

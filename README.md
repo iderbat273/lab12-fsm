@@ -263,3 +263,43 @@ T16 нэмэлт тест нь refill үйлдэл талбаруудыг
 дотоод төлөвийн бүх нөхцөлийг шалгаагүйд оршино.
 ExplorerTest бүх гурван инвариантыг шалгаснаар
 энэ алдааг илрүүлсэн.
+
+## Хэсэг D — Алдаа засах ба дахин баталгаажуулах
+
+### D1. Засварын өмнөх регресс тест
+
+Checker-ийн илрүүлсэн хамгийн богино дарааллыг
+regressionLastGumballClearsCoin нэртэй
+JUnit регресс тест болгож нэмсэн.
+
+Эхний бохины тоо: 1.
+
+Үйлдлийн дараалал: insertCoin -> turnCrank.
+
+Регресс тест нь эхлэлийн төлөв, зоос оруулсны
+дараах READY төлөв, бохь гаргасны дараах
+SOLD_OUT төлөв болон hasCoin талбарыг шалгана.
+
+Нотолгоо:
+[results/mvn-test-regression-red.txt](results/mvn-test-regression-red.txt)
+
+| Үзүүлэлт | Засварын өмнөх үр дүн |
+|---|---:|
+| Tests run | 17 |
+| Failures | 1 |
+| Errors | 0 |
+| Skipped | 0 |
+| Maven exit code | 1 |
+
+BUILD FAILURE
+
+Унасан тест: regressionLastGumballClearsCoin.
+
+Assertion: I3: SOLD_OUT must not retain a coin.
+
+Хүлээгдэж буй hasCoin утга: false.
+Бодит hasCoin утга: true.
+
+Энэ шатанд production кодыг өөрчлөөгүй.
+Регресс тест нь засвар хийхээс өмнө
+алдааг дахин үүсгэж байгааг баталгаажуулсан.
